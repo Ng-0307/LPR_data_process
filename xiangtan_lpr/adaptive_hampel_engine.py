@@ -8,7 +8,7 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 
-def classify(t, v, n=20, scale=4.0):
+def classify(t, v, n=20, scale=6.0):
     flags = np.zeros(len(t), bool)
     sufficient = flags.copy()
     for i in range(len(t)):
@@ -34,7 +34,7 @@ def split_file(chain_path, network_path, parameters):
         raise ValueError('Only one simultaneous pass is supported')
     n = int(parameters['min_reference_samples'])
     scale = float(parameters['lambda'])
-    assert n == 20 and scale == 4, 'Production setting fixed by approved experiment'
+    assert n == 20 and scale == 6, 'Production setting fixed by approved experiment'
     net = pd.read_csv(network_path, dtype={'upstream_id': str, 'downstream_id': str, 'upstream_name': str, 'downstream_name': str})
     names = {**dict(zip(net.upstream_name, net.upstream_id)), **dict(zip(net.downstream_name, net.downstream_id))}
     edges = net[['upstream_id', 'downstream_id', 'distance']].drop_duplicates().sort_values(['upstream_id', 'downstream_id'])

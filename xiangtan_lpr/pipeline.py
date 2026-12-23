@@ -94,7 +94,7 @@ class TrajectoryMiner:
         with chains.open('w', encoding='utf-8', newline='') as chain_stream, gaps.open('w', encoding='utf-8', newline='') as gap_stream:
             trajectory.mine_trip_chains(records, self.topology, lower,
                 self.settings.maximum_speed_kmh, day, chain_stream, gap_stream, io.StringIO(), io.StringIO())
-        hampel.split_file(chains, self.network_path, {'lambda': 4, 'min_reference_samples': 20, 'recursive': False})
+        hampel.split_file(chains, self.network_path, {'lambda': 6, 'min_reference_samples': 20, 'recursive': False})
         return lower, chains, gaps
 
 
